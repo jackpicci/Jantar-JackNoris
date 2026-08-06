@@ -143,6 +143,9 @@ export default function Painel() {
             {(p.itens || []).map((it, i) => (
               <li key={i}>
                 <span className="pedido-qtd">{it.qtd}×</span> {it.nome}
+                {it.opcoes?.length > 0 && (
+                  <span className="pedido-opcoes"> · {it.opcoes.join(' · ')}</span>
+                )}
                 {it.obs && <em className="pedido-obs"> — “{it.obs}”</em>}
               </li>
             ))}

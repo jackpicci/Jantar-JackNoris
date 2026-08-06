@@ -13,21 +13,21 @@
         {
           "id": "ent-carpaccio",
           "nome": "Carpaccio de Barriga de Salmão",
-          "descricao": "Fatias finas de barriga de salmão com molho da casa",
+          "descricao": "Fatias finas da barriga, a parte mais amanteigada do salmão, finalizadas com molho cítrico da casa",
           "preco": 45.0,
           "foto": ""
         },
         {
           "id": "ent-edamame",
           "nome": "Edamame",
-          "descricao": "Vagens de soja cozidas no vapor com flor de sal",
+          "descricao": "Vagens de soja no vapor com flor de sal",
           "preco": 17.0,
           "foto": ""
         },
         {
           "id": "ent-sunomono",
           "nome": "Sunomono",
-          "descricao": "Salada de pepino agridoce com gergelim",
+          "descricao": "Salada de pepino agridoce com gergelim torrado",
           "preco": 14.0,
           "foto": ""
         }
@@ -39,45 +39,102 @@
       "emoji": "🍣",
       "itens": [
         {
-          "id": "hr-1",
-          "nome": "Hand Roll de Salmão",
-          "descricao": "(placeholder — vamos definir os 6 tipos)",
+          "id": "hr-toro",
+          "nome": "Bluefin Toro",
+          "descricao": "A parte mais nobre e marmorizada da barriga do atum bluefin — derrete na boca",
+          "preco": 42.0,
+          "foto": "",
+          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+        },
+        {
+          "id": "hr-chutoro",
+          "nome": "Bluefin Chutoro",
+          "descricao": "O meio da barriga do bluefin: equilíbrio perfeito entre gordura e sabor",
+          "preco": 36.0,
+          "foto": "",
+          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+        },
+        {
+          "id": "hr-spicy-tuna",
+          "nome": "Spicy Tuna",
+          "descricao": "Atum nacional picado na faca com maionese picante e cebolinha",
+          "preco": 22.0,
+          "foto": "",
+          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+        },
+        {
+          "id": "hr-olhete",
+          "nome": "Olhete",
+          "descricao": "Peixe branco de sabor limpo e delicado, realçado com um toque de flor de sal",
+          "preco": 24.0,
+          "foto": "",
+          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+        },
+        {
+          "id": "hr-salmao",
+          "nome": "Salmão",
+          "descricao": "Salmão fresco em cubos sobre arroz temperado e nori crocante",
+          "preco": 22.0,
+          "foto": "",
+          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+        },
+        {
+          "id": "hr-badejo",
+          "nome": "Badejo",
+          "descricao": "Peixe branco nobre, leve e amanteigado",
+          "preco": 24.0,
+          "foto": "",
+          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+        },
+        {
+          "id": "hr-hamachi",
+          "nome": "Hamachi",
+          "descricao": "Yellowtail japonês importado. Iguaria rara: máximo 1 por pessoa! 😄",
+          "preco": 30.0,
+          "foto": "",
+          "max": 1,
+          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+        }
+      ]
+    },
+    {
+      "id": "toppings",
+      "nome": "Toppings & Extras",
+      "emoji": "🥑",
+      "itens": [
+        {
+          "id": "top-ikura",
+          "nome": "Ikura",
+          "descricao": "Colher generosa de ovas de salmão para coroar seu hand roll",
           "preco": 18.0,
           "foto": ""
         },
         {
-          "id": "hr-2",
-          "nome": "Hand Roll Salmão com Cream Cheese",
-          "descricao": "(placeholder — vamos definir os 6 tipos)",
-          "preco": 20.0,
+          "id": "top-abacate",
+          "nome": "Abacate",
+          "descricao": "Fatias cremosas para acompanhar",
+          "preco": 4.0,
           "foto": ""
         },
         {
-          "id": "hr-3",
-          "nome": "Hand Roll de Atum Spicy",
-          "descricao": "(placeholder — vamos definir os 6 tipos)",
-          "preco": 19.0,
+          "id": "top-flor-de-sal",
+          "nome": "Flor de Sal",
+          "descricao": "Finalização crocante — cortesia da casa",
+          "preco": 0,
           "foto": ""
         },
         {
-          "id": "hr-4",
-          "nome": "Hand Roll de Camarão Crocante",
-          "descricao": "(placeholder — vamos definir os 6 tipos)",
-          "preco": 22.0,
+          "id": "top-gengibre",
+          "nome": "Gengibre (Gari)",
+          "descricao": "Para limpar o paladar entre um roll e outro — cortesia da casa",
+          "preco": 0,
           "foto": ""
         },
         {
-          "id": "hr-5",
-          "nome": "Hand Roll Veggie",
-          "descricao": "(placeholder — vamos definir os 6 tipos)",
-          "preco": 15.0,
-          "foto": ""
-        },
-        {
-          "id": "hr-6",
-          "nome": "Hand Roll Especial da Casa",
-          "descricao": "(placeholder — vamos definir os 6 tipos)",
-          "preco": 24.0,
+          "id": "top-wasabi",
+          "nome": "Wasabi",
+          "descricao": "Porção extra para os corajosos — cortesia da casa",
+          "preco": 0,
           "foto": ""
         }
       ]
@@ -92,7 +149,8 @@
           "nome": "Combo JackNoris — 3 Hand Rolls",
           "descricao": "Escolha 3 hand rolls do cardápio e escreva quais nas observações",
           "preco": 50.0,
-          "foto": ""
+          "foto": "",
+          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
         }
       ]
     },
@@ -133,7 +191,7 @@
           "id": "sob-surpresa",
           "nome": "Sobremesa Surpresa do Chef",
           "descricao": "Em breve... o chef ainda está decidindo 😄",
-          "preco": 0.0,
+          "preco": 0,
           "foto": ""
         }
       ]

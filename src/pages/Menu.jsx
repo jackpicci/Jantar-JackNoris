@@ -52,10 +52,31 @@ export default function Menu() {
   )
 
   const add = (item) =>
-    setCart((c) => ({
-      ...c,
-      [item.id]: { item, qtd: (c[item.id]?.qtd || 0) + 1, obs: c[item.id]?.obs || '' },
-    }))
+    setCart((c) => {
+      const cur = c[item.id]
+      if (item.max && (cur?.qtd || 0) >= item.max) {
+        window.alert(`Opa! ${item.nome} é limitado a ${item.max} por pessoa 😄`)
+        return c
+      }
+      return {
+        ...c,
+        [item.id]: {
+          item,
+          qtd: (cur?.qtd || 0) + 1,
+          obs: cur?.obs || '',
+          opcoes: cur?.opcoes || [],
+        },
+      }
+    })
+
+  const toggleOpcao = (id, op) =>
+    setCart((c) => {
+      const cur = c[id]
+      const opcoes = cur.opcoes.includes(op)
+        ? cur.opcoes.filter((o) => o !== op)
+        : [...cur.opcoes, op]
+      return { ...c, [id]: { ...cur, opcoes } }
+    })
 
   const remove = (item) =>
     setCart((c) => {
@@ -89,6 +110,7 @@ export default function Menu() {
       preco: e.item.preco,
       qtd: e.qtd,
       obs: e.obs || null,
+      opcoes: e.opcoes?.length ? e.opcoes : null,
     }))
     const { error: err } = await supabase.from('pedidos').insert({
       mesa,
@@ -150,7 +172,9 @@ export default function Menu() {
                     <h3>{item.nome}</h3>
                     <p>{item.descricao}</p>
                     <div className="item-row">
-                      <span className="item-preco">{fmt(item.preco)}</span>
+                      <span className="item-preco">
+                        {item.preco > 0 ? fmt(item.preco) : 'Grátis'}
+                      </span>
                       <div className="qtd-controls">
                         {qtd > 0 && (
                           <>
@@ -210,7 +234,12 @@ export default function Menu() {
                     <ul className="conta-itens">
                       {(p.itens || []).map((it, j) => (
                         <li key={j}>
-                          {it.qtd}× {it.nome}
+                          <span>
+                            {it.qtd}× {it.nome}
+                            {it.opcoes?.length > 0 && (
+                              <em className="conta-opcoes"> ({it.opcoes.join(', ')})</em>
+                            )}
+                          </span>
                           <span className="conta-sub">{fmt(it.qtd * it.preco)}</span>
                         </li>
                       ))}
@@ -247,9 +276,23 @@ export default function Menu() {
                     </div>
                   </div>
                   <div className="cart-item-sub">{fmt(e.qtd * e.item.preco)}</div>
+                  {e.item.opcoes?.length > 0 && (
+                    <div className="opcoes-row">
+                      {e.item.opcoes.map((op) => (
+                        <label key={op} className="opcao-check">
+                          <input
+                            type="checkbox"
+                            checked={e.opcoes.includes(op)}
+                            onChange={() => toggleOpcao(e.item.id, op)}
+                          />
+                          {op}
+                        </label>
+                      ))}
+                    </div>
+                  )}
                   <input
                     className="obs-input"
-                    placeholder="Observações (ex: sem cream cheese)"
+                    placeholder="Observações (ex: pouco arroz, sem cebolinha)"
                     value={e.obs}
                     onChange={(ev) => setObs(e.item.id, ev.target.value)}
                   />
