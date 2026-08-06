@@ -3,7 +3,13 @@ import { useSearchParams } from 'react-router-dom'
 import menuData from '../menu.json'
 import { supabase, supabaseConfigured } from '../lib/supabase.js'
 
-const fmt = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+const fmt = (v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
+const STATUS_LABEL = {
+  pendente: '🕐 Na fila',
+  preparando: '👨‍🍳 Preparando',
+  entregue: '✅ Entregue',
+}
 
 export default function Menu() {
   const [params] = useSearchParams()
@@ -17,6 +23,24 @@ export default function Menu() {
   const [error, setError] = useState('')
   const [activeCat, setActiveCat] = useState(menuData.categorias[0]?.id)
   const catRefs = useRef({})
+  const [contaOpen, setContaOpen] = useState(false)
+  const [conta, setConta] = useState([])
+  const [contaLoading, setContaLoading] = useState(false)
+
+  const abrirConta = async () => {
+    setContaOpen(true)
+    if (!supabaseConfigured) return
+    setContaLoading(true)
+    const { data } = await supabase
+      .from('pedidos')
+      .select('*')
+      .eq('mesa', mesa)
+      .order('created_at', { ascending: true })
+    setConta(data || [])
+    setContaLoading(false)
+  }
+
+  const contaTotal = conta.reduce((s, p) => s + Number(p.total || 0), 0)
 
   const totalItens = useMemo(
     () => Object.values(cart).reduce((s, e) => s + e.qtd, 0),
@@ -90,6 +114,11 @@ export default function Menu() {
         <h1>{menuData.restaurante.nome}</h1>
         <p className="menu-sub">{menuData.restaurante.subtitulo}</p>
         <span className="mesa-badge">Mesa: {mesa}</span>
+        <div>
+          <button className="conta-btn" onClick={abrirConta}>
+            🧾 Minha conta
+          </button>
+        </div>
       </header>
 
       <nav className="cat-nav">
@@ -149,6 +178,54 @@ export default function Menu() {
           <span>Ver carrinho</span>
           <span>{fmt(totalValor)}</span>
         </button>
+      )}
+
+      {contaOpen && (
+        <div className="cart-overlay" onClick={() => setContaOpen(false)}>
+          <div className="cart-sheet" onClick={(e) => e.stopPropagation()}>
+            <div className="cart-head">
+              <h2>🧾 Conta — {mesa}</h2>
+              <button className="cart-close" onClick={() => setContaOpen(false)}>✕</button>
+            </div>
+            <div className="cart-items">
+              {contaLoading && <p className="conta-vazia">Carregando...</p>}
+              {!contaLoading && conta.length === 0 && (
+                <p className="conta-vazia">Você ainda não pediu nada 🍣</p>
+              )}
+              {!contaLoading &&
+                conta.map((p, i) => (
+                  <div key={p.id} className="cart-item">
+                    <div className="cart-item-row">
+                      <span className="cart-item-nome">
+                        Pedido {i + 1} ·{' '}
+                        {new Date(p.created_at).toLocaleTimeString('pt-BR', {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </span>
+                      <span className="conta-status">
+                        {STATUS_LABEL[p.status] || p.status}
+                      </span>
+                    </div>
+                    <ul className="conta-itens">
+                      {(p.itens || []).map((it, j) => (
+                        <li key={j}>
+                          {it.qtd}× {it.nome}
+                          <span className="conta-sub">{fmt(it.qtd * it.preco)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+            </div>
+            {!contaLoading && conta.length > 0 && (
+              <div className="conta-total">
+                <span>Total a pagar</span>
+                <strong>{fmt(contaTotal)}</strong>
+              </div>
+            )}
+          </div>
+        </div>
       )}
 
       {cartOpen && (
