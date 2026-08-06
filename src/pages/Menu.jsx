@@ -1,0 +1,191 @@
+import { useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import menuData from '../menu.json'
+import { supabase, supabaseConfigured } from '../lib/supabase.js'
+
+const fmt = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
+export default function Menu() {
+  const [params] = useSearchParams()
+  const mesa = params.get('mesa') || 'Sem mesa'
+
+  // carrinho: { [itemId]: { item, qtd, obs } }
+  const [cart, setCart] = useState({})
+  const [cartOpen, setCartOpen] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [error, setError] = useState('')
+  const [activeCat, setActiveCat] = useState(menuData.categorias[0]?.id)
+  const catRefs = useRef({})
+
+  const totalItens = useMemo(
+    () => Object.values(cart).reduce((s, e) => s + e.qtd, 0),
+    [cart]
+  )
+  const totalValor = useMemo(
+    () => Object.values(cart).reduce((s, e) => s + e.qtd * e.item.preco, 0),
+    [cart]
+  )
+
+  const add = (item) =>
+    setCart((c) => ({
+      ...c,
+      [item.id]: { item, qtd: (c[item.id]?.qtd || 0) + 1, obs: c[item.id]?.obs || '' },
+    }))
+
+  const remove = (item) =>
+    setCart((c) => {
+      const cur = c[item.id]
+      if (!cur) return c
+      if (cur.qtd <= 1) {
+        const { [item.id]: _, ...rest } = c
+        return rest
+      }
+      return { ...c, [item.id]: { ...cur, qtd: cur.qtd - 1 } }
+    })
+
+  const setObs = (id, obs) =>
+    setCart((c) => ({ ...c, [id]: { ...c[id], obs } }))
+
+  const scrollToCat = (id) => {
+    setActiveCat(id)
+    catRefs.current[id]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const enviarPedido = async () => {
+    if (!supabaseConfigured) {
+      setError('Supabase ainda não configurado — veja o README.')
+      return
+    }
+    setSending(true)
+    setError('')
+    const itens = Object.values(cart).map((e) => ({
+      id: e.item.id,
+      nome: e.item.nome,
+      preco: e.item.preco,
+      qtd: e.qtd,
+      obs: e.obs || null,
+    }))
+    const { error: err } = await supabase.from('pedidos').insert({
+      mesa,
+      itens,
+      total: totalValor,
+      status: 'pendente',
+    })
+    setSending(false)
+    if (err) {
+      setError('Erro ao enviar pedido: ' + err.message)
+      return
+    }
+    setCart({})
+    setCartOpen(false)
+    setSent(true)
+    setTimeout(() => setSent(false), 4000)
+  }
+
+  return (
+    <div className="menu-page">
+      <header className="menu-header">
+        <div className="menu-logo">{menuData.restaurante.emoji}</div>
+        <h1>{menuData.restaurante.nome}</h1>
+        <p className="menu-sub">{menuData.restaurante.subtitulo}</p>
+        <span className="mesa-badge">Mesa: {mesa}</span>
+      </header>
+
+      <nav className="cat-nav">
+        {menuData.categorias.map((cat) => (
+          <button
+            key={cat.id}
+            className={activeCat === cat.id ? 'cat-pill active' : 'cat-pill'}
+            onClick={() => scrollToCat(cat.id)}
+          >
+            {cat.emoji} {cat.nome}
+          </button>
+        ))}
+      </nav>
+
+      <main className="menu-list">
+        {menuData.categorias.map((cat) => (
+          <section key={cat.id} ref={(el) => (catRefs.current[cat.id] = el)}>
+            <h2 className="cat-title">
+              {cat.emoji} {cat.nome}
+            </h2>
+            {cat.itens.map((item) => {
+              const qtd = cart[item.id]?.qtd || 0
+              return (
+                <div key={item.id} className="item-card">
+                  {item.foto && (
+                    <img className="item-foto" src={item.foto} alt={item.nome} />
+                  )}
+                  <div className="item-info">
+                    <h3>{item.nome}</h3>
+                    <p>{item.descricao}</p>
+                    <div className="item-row">
+                      <span className="item-preco">{fmt(item.preco)}</span>
+                      <div className="qtd-controls">
+                        {qtd > 0 && (
+                          <>
+                            <button className="qtd-btn" onClick={() => remove(item)}>−</button>
+                            <span className="qtd-num">{qtd}</span>
+                          </>
+                        )}
+                        <button className="qtd-btn add" onClick={() => add(item)}>+</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </section>
+        ))}
+        <div style={{ height: 100 }} />
+      </main>
+
+      {sent && <div className="toast">✅ Pedido enviado! Já já chega aí 🍣</div>}
+
+      {totalItens > 0 && !cartOpen && (
+        <button className="cart-bar" onClick={() => setCartOpen(true)}>
+          <span className="cart-count">{totalItens}</span>
+          <span>Ver carrinho</span>
+          <span>{fmt(totalValor)}</span>
+        </button>
+      )}
+
+      {cartOpen && (
+        <div className="cart-overlay" onClick={() => setCartOpen(false)}>
+          <div className="cart-sheet" onClick={(e) => e.stopPropagation()}>
+            <div className="cart-head">
+              <h2>Seu pedido — {mesa}</h2>
+              <button className="cart-close" onClick={() => setCartOpen(false)}>✕</button>
+            </div>
+            <div className="cart-items">
+              {Object.values(cart).map((e) => (
+                <div key={e.item.id} className="cart-item">
+                  <div className="cart-item-row">
+                    <span className="cart-item-nome">{e.item.nome}</span>
+                    <div className="qtd-controls">
+                      <button className="qtd-btn" onClick={() => remove(e.item)}>−</button>
+                      <span className="qtd-num">{e.qtd}</span>
+                      <button className="qtd-btn add" onClick={() => add(e.item)}>+</button>
+                    </div>
+                  </div>
+                  <div className="cart-item-sub">{fmt(e.qtd * e.item.preco)}</div>
+                  <input
+                    className="obs-input"
+                    placeholder="Observações (ex: sem cream cheese)"
+                    value={e.obs}
+                    onChange={(ev) => setObs(e.item.id, ev.target.value)}
+                  />
+                </div>
+              ))}
+            </div>
+            {error && <p className="error-msg">{error}</p>}
+            <button className="send-btn" disabled={sending} onClick={enviarPedido}>
+              {sending ? 'Enviando...' : `Enviar pedido · ${fmt(totalValor)}`}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

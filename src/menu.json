@@ -1,0 +1,107 @@
+{
+  "restaurante": {
+    "nome": "JackNoris",
+    "subtitulo": "Hand Rolls · Temakeria em casa",
+    "emoji": "🍣"
+  },
+  "categorias": [
+    {
+      "id": "handrolls",
+      "nome": "Hand Rolls",
+      "emoji": "🍣",
+      "itens": [
+        {
+          "id": "hr-salmao",
+          "nome": "Hand Roll de Salmão",
+          "descricao": "Salmão fresco em cubos, arroz temperado, nori crocante e cebolinha",
+          "preco": 18.0,
+          "foto": ""
+        },
+        {
+          "id": "hr-salmao-completo",
+          "nome": "Hand Roll Salmão Completo",
+          "descricao": "Salmão, cream cheese, cebolinha e gergelim torrado",
+          "preco": 20.0,
+          "foto": ""
+        },
+        {
+          "id": "hr-atum",
+          "nome": "Hand Roll de Atum Spicy",
+          "descricao": "Atum picado com maionese sriracha e cebolinha",
+          "preco": 19.0,
+          "foto": ""
+        },
+        {
+          "id": "hr-camarao",
+          "nome": "Hand Roll de Camarão",
+          "descricao": "Camarão empanado, maionese especial e couve crispy",
+          "preco": 22.0,
+          "foto": ""
+        },
+        {
+          "id": "hr-veggie",
+          "nome": "Hand Roll Veggie",
+          "descricao": "Pepino, abacate, manga e gergelim",
+          "preco": 15.0,
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "nome": "Bebidas",
+      "emoji": "🍹",
+      "itens": [
+        {
+          "id": "beb-agua",
+          "nome": "Água com gás",
+          "descricao": "Gelada, com limão",
+          "preco": 4.0,
+          "foto": ""
+        },
+        {
+          "id": "beb-refri",
+          "nome": "Refrigerante",
+          "descricao": "Coca-Cola, Guaraná ou Sprite",
+          "preco": 6.0,
+          "foto": ""
+        },
+        {
+          "id": "beb-cerveja",
+          "nome": "Cerveja",
+          "descricao": "Long neck gelada",
+          "preco": 10.0,
+          "foto": ""
+        },
+        {
+          "id": "beb-sake",
+          "nome": "Sakê",
+          "descricao": "Dose de sakê nacional",
+          "preco": 12.0,
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "sobremesas",
+      "nome": "Sobremesas",
+      "emoji": "🍨",
+      "itens": [
+        {
+          "id": "sob-mochi",
+          "nome": "Mochi de Chocolate",
+          "descricao": "Bolinho de arroz recheado com chocolate",
+          "preco": 8.0,
+          "foto": ""
+        },
+        {
+          "id": "sob-sorvete",
+          "nome": "Sorvete",
+          "descricao": "Bola de sorvete de creme com calda",
+          "preco": 7.0,
+          "foto": ""
+        }
+      ]
+    }
+  ]
+}
