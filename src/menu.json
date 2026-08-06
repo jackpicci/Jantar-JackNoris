@@ -6,43 +6,92 @@
   },
   "categorias": [
     {
+      "id": "entradas",
+      "nome": "Entradas",
+      "emoji": "🥢",
+      "itens": [
+        {
+          "id": "ent-carpaccio",
+          "nome": "Carpaccio de Barriga de Salmão",
+          "descricao": "Fatias finas de barriga de salmão com molho da casa",
+          "preco": 45.0,
+          "foto": ""
+        },
+        {
+          "id": "ent-edamame",
+          "nome": "Edamame",
+          "descricao": "Vagens de soja cozidas no vapor com flor de sal",
+          "preco": 17.0,
+          "foto": ""
+        },
+        {
+          "id": "ent-sunomono",
+          "nome": "Sunomono",
+          "descricao": "Salada de pepino agridoce com gergelim",
+          "preco": 14.0,
+          "foto": ""
+        }
+      ]
+    },
+    {
       "id": "handrolls",
       "nome": "Hand Rolls",
       "emoji": "🍣",
       "itens": [
         {
-          "id": "hr-salmao",
+          "id": "hr-1",
           "nome": "Hand Roll de Salmão",
-          "descricao": "Salmão fresco em cubos, arroz temperado, nori crocante e cebolinha",
+          "descricao": "(placeholder — vamos definir os 6 tipos)",
           "preco": 18.0,
           "foto": ""
         },
         {
-          "id": "hr-salmao-completo",
-          "nome": "Hand Roll Salmão Completo",
-          "descricao": "Salmão, cream cheese, cebolinha e gergelim torrado",
+          "id": "hr-2",
+          "nome": "Hand Roll Salmão com Cream Cheese",
+          "descricao": "(placeholder — vamos definir os 6 tipos)",
           "preco": 20.0,
           "foto": ""
         },
         {
-          "id": "hr-atum",
+          "id": "hr-3",
           "nome": "Hand Roll de Atum Spicy",
-          "descricao": "Atum picado com maionese sriracha e cebolinha",
+          "descricao": "(placeholder — vamos definir os 6 tipos)",
           "preco": 19.0,
           "foto": ""
         },
         {
-          "id": "hr-camarao",
-          "nome": "Hand Roll de Camarão",
-          "descricao": "Camarão empanado, maionese especial e couve crispy",
+          "id": "hr-4",
+          "nome": "Hand Roll de Camarão Crocante",
+          "descricao": "(placeholder — vamos definir os 6 tipos)",
           "preco": 22.0,
           "foto": ""
         },
         {
-          "id": "hr-veggie",
+          "id": "hr-5",
           "nome": "Hand Roll Veggie",
-          "descricao": "Pepino, abacate, manga e gergelim",
+          "descricao": "(placeholder — vamos definir os 6 tipos)",
           "preco": 15.0,
+          "foto": ""
+        },
+        {
+          "id": "hr-6",
+          "nome": "Hand Roll Especial da Casa",
+          "descricao": "(placeholder — vamos definir os 6 tipos)",
+          "preco": 24.0,
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "id": "combos",
+      "nome": "Combos",
+      "emoji": "🎁",
+      "itens": [
+        {
+          "id": "combo-3hr",
+          "nome": "Combo JackNoris — 3 Hand Rolls",
+          "descricao": "Escolha 3 hand rolls do cardápio e escreva quais nas observações",
+          "preco": 50.0,
           "foto": ""
         }
       ]
@@ -50,34 +99,27 @@
     {
       "id": "bebidas",
       "nome": "Bebidas",
-      "emoji": "🍹",
+      "emoji": "🥤",
       "itens": [
         {
           "id": "beb-agua",
-          "nome": "Água com gás",
-          "descricao": "Gelada, com limão",
+          "nome": "Água",
+          "descricao": "Com ou sem gás — escreva nas observações",
           "preco": 4.0,
           "foto": ""
         },
         {
-          "id": "beb-refri",
-          "nome": "Refrigerante",
-          "descricao": "Coca-Cola, Guaraná ou Sprite",
+          "id": "beb-coca",
+          "nome": "Coca-Cola",
+          "descricao": "Lata gelada",
           "preco": 6.0,
           "foto": ""
         },
         {
-          "id": "beb-cerveja",
-          "nome": "Cerveja",
-          "descricao": "Long neck gelada",
-          "preco": 10.0,
-          "foto": ""
-        },
-        {
-          "id": "beb-sake",
-          "nome": "Sakê",
-          "descricao": "Dose de sakê nacional",
-          "preco": 12.0,
+          "id": "beb-suco",
+          "nome": "Suco",
+          "descricao": "Suco natural do dia",
+          "preco": 8.0,
           "foto": ""
         }
       ]
@@ -88,17 +130,10 @@
       "emoji": "🍨",
       "itens": [
         {
-          "id": "sob-mochi",
-          "nome": "Mochi de Chocolate",
-          "descricao": "Bolinho de arroz recheado com chocolate",
-          "preco": 8.0,
-          "foto": ""
-        },
-        {
-          "id": "sob-sorvete",
-          "nome": "Sorvete",
-          "descricao": "Bola de sorvete de creme com calda",
-          "preco": 7.0,
+          "id": "sob-surpresa",
+          "nome": "Sobremesa Surpresa do Chef",
+          "descricao": "Em breve... o chef ainda está decidindo 😄",
+          "preco": 0.0,
           "foto": ""
         }
       ]

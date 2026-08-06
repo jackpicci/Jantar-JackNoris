@@ -30,5 +30,9 @@ drop policy if exists "anon pode atualizar status" on public.pedidos;
 create policy "anon pode atualizar status"
   on public.pedidos for update to anon using (true) with check (true);
 
+drop policy if exists "p_delete" on public.pedidos;
+create policy "p_delete"
+  on public.pedidos for delete to anon using (true);
+
 -- Habilita realtime na tabela (necessário para o /painel atualizar sozinho)
 alter publication supabase_realtime add table public.pedidos;

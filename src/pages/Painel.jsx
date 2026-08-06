@@ -62,6 +62,19 @@ export default function Painel() {
     return () => supabase.removeChannel(channel)
   }, [])
 
+  const limparPedidos = async () => {
+    const ok = window.confirm(
+      'Apagar TODOS os pedidos? Isso zera o painel e as contas das mesas. Use antes do jantar começar!'
+    )
+    if (!ok) return
+    const { error } = await supabase.from('pedidos').delete().not('id', 'is', null)
+    if (error) {
+      setErro('Erro ao limpar: ' + error.message + ' (rodou o SQL da policy de delete?)')
+      return
+    }
+    setPedidos([])
+  }
+
   const mudarStatus = async (pedido, status) => {
     setPedidos((p) => p.map((x) => (x.id === pedido.id ? { ...x, status } : x)))
     const { error } = await supabase.from('pedidos').update({ status }).eq('id', pedido.id)
@@ -86,6 +99,11 @@ export default function Painel() {
         <span className="painel-count">
           {ativos.length} pedido{ativos.length !== 1 ? 's' : ''} na fila
         </span>
+        {pedidos.length > 0 && (
+          <button className="limpar-btn" onClick={limparPedidos}>
+            🧹 Limpar tudo
+          </button>
+        )}
       </header>
 
       {erro && <p className="error-msg">{erro}</p>}

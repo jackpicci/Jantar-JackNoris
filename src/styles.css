@@ -373,6 +373,16 @@ button {
   font-weight: 600;
 }
 
+.limpar-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .painel-empty {
   text-align: center;
   color: var(--muted);
