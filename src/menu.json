@@ -42,58 +42,79 @@
           "id": "hr-toro",
           "nome": "Bluefin Toro",
           "descricao": "A parte mais nobre e marmorizada da barriga do atum bluefin — derrete na boca",
-          "preco": 42.0,
+          "preco": 50.0,
           "foto": "",
-          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+          "opcoes": [
+            "🔥 Maçaricado",
+            "🍃 Wasabi por dentro"
+          ]
         },
         {
           "id": "hr-chutoro",
           "nome": "Bluefin Chutoro",
           "descricao": "O meio da barriga do bluefin: equilíbrio perfeito entre gordura e sabor",
-          "preco": 36.0,
+          "preco": 42.0,
           "foto": "",
-          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+          "opcoes": [
+            "🔥 Maçaricado",
+            "🍃 Wasabi por dentro"
+          ]
         },
         {
           "id": "hr-spicy-tuna",
           "nome": "Spicy Tuna",
           "descricao": "Atum nacional picado na faca com maionese picante e cebolinha",
-          "preco": 22.0,
+          "preco": 28.0,
           "foto": "",
-          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+          "opcoes": [
+            "🔥 Maçaricado",
+            "🍃 Wasabi por dentro"
+          ]
         },
         {
           "id": "hr-olhete",
           "nome": "Olhete",
           "descricao": "Peixe branco de sabor limpo e delicado, realçado com um toque de flor de sal",
-          "preco": 24.0,
+          "preco": 30.0,
           "foto": "",
-          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+          "opcoes": [
+            "🔥 Maçaricado",
+            "🍃 Wasabi por dentro"
+          ]
         },
         {
           "id": "hr-salmao",
           "nome": "Salmão",
           "descricao": "Salmão fresco em cubos sobre arroz temperado e nori crocante",
-          "preco": 22.0,
+          "preco": 25.0,
           "foto": "",
-          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+          "opcoes": [
+            "🔥 Maçaricado",
+            "🍃 Wasabi por dentro"
+          ]
         },
         {
           "id": "hr-badejo",
           "nome": "Badejo",
           "descricao": "Peixe branco nobre, leve e amanteigado",
-          "preco": 24.0,
+          "preco": 26.0,
           "foto": "",
-          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+          "opcoes": [
+            "🔥 Maçaricado",
+            "🍃 Wasabi por dentro"
+          ]
         },
         {
           "id": "hr-hamachi",
           "nome": "Hamachi",
           "descricao": "Yellowtail japonês importado. Iguaria rara: máximo 1 por pessoa! 😄",
-          "preco": 30.0,
+          "preco": 40.0,
           "foto": "",
           "max": 1,
-          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+          "opcoes": [
+            "🔥 Maçaricado",
+            "🍃 Wasabi por dentro"
+          ]
         }
       ]
     },
@@ -106,7 +127,7 @@
           "id": "top-ikura",
           "nome": "Ikura",
           "descricao": "Colher generosa de ovas de salmão para coroar seu hand roll",
-          "preco": 18.0,
+          "preco": 20.0,
           "foto": ""
         },
         {
@@ -141,16 +162,19 @@
     },
     {
       "id": "combos",
-      "nome": "Combos",
-      "emoji": "🎁",
+      "nome": "Especiais",
+      "emoji": "✨",
       "itens": [
         {
-          "id": "combo-3hr",
-          "nome": "Combo JackNoris — 3 Hand Rolls",
-          "descricao": "Escolha 3 hand rolls do cardápio e escreva quais nas observações",
+          "id": "especial-creation",
+          "nome": "Especial Creation",
+          "descricao": "Crie seu hand roll autoral junto com o chef: você escolhe a mistura, ele executa a obra-prima",
           "preco": 50.0,
           "foto": "",
-          "opcoes": ["🔥 Maçaricado", "🍃 Wasabi por dentro"]
+          "opcoes": [
+            "🔥 Maçaricado",
+            "🍃 Wasabi por dentro"
+          ]
         }
       ]
     },

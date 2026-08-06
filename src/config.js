@@ -12,4 +12,4 @@ export const MESAS = [
 
 // URL base do site depois do deploy na Vercel (usada só para gerar os QR codes).
 // Deixe vazio para usar a URL atual do navegador automaticamente.
-export const BASE_URL = ''
+export const BASE_URL = 'https://jantar-jack-noris.vercel.app'
